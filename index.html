@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <script>
-  if (/KAKAOTALK/i.test(navigator.userAgent)) {
-    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
-  }
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정기고사 감독 안내 | 상무고등학교 2026학년도 2학기 2차</title>
@@ -321,6 +316,30 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .ps__legend i{width:10pt;height:7pt;border-radius:1.5pt}
 .ps__foot{margin-top:6pt;padding-top:4pt;border-top:.5pt solid #B0B8C1;font-size:8pt;color:#6B7684}
 </style>
+<script>
+  /* 카카오톡 안에서 열리면 기본 브라우저(사파리·크롬 등)로 다시 열기 */
+  (function () {
+    var ua = navigator.userAgent;
+    if (!/KAKAOTALK/i.test(ua)) return;
+
+    function go() {
+      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+
+      /* 혹시 안 넘어가면 화면 맨 위에 안내 띄우기 */
+      setTimeout(function () {
+        var bar = document.createElement('div');
+        bar.textContent = /iPhone|iPad|iPod/i.test(ua)
+          ? '카카오톡 안에서는 이름 목록이 안 보일 수 있어요. 오른쪽 아래 공유 버튼을 눌러 Safari로 열어 주세요.'
+          : '카카오톡 안에서는 이름 목록이 안 보일 수 있어요. 오른쪽 아래 ⋮ 버튼을 누르고 \'다른 브라우저로 열기\'를 골라 주세요.';
+        bar.style.cssText = 'position:sticky;top:0;z-index:9999;padding:12px 16px;background:#FEE500;color:#191919;font:600 15px/1.5 sans-serif;text-align:center';
+        document.body.prepend(bar);
+      }, 1500);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+    else go();
+  })();
+</script>
 </head>
 <body>
 <div class="app">
