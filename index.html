@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <script>
+  if (/KAKAOTALK/i.test(navigator.userAgent)) {
+    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  }
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정기고사 감독 안내 | 상무고등학교 2026학년도 2학기 2차</title>
@@ -1252,9 +1257,6 @@ setInterval(() => {
   if (HIST) { try { history.replaceState(base, ''); } catch (e) { HIST = false; } }
   render(base, false);
 })();
-
-if (/KAKAOTALK/i.test(navigator.userAgent)) {
-  location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
 </script>
 </body>
 </html>
